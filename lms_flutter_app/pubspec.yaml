@@ -16,6 +16,7 @@ dependencies:
   # UI Components
   cupertino_icons: ^1.0.2
   material_design_icons_flutter: ^7.0.7296
+  jitsi_meet_flutter_sdk: ^11.6.0
 
   # State Management
   provider: ^6.1.1

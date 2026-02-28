@@ -5,6 +5,9 @@ import 'core/services/storage_service.dart';
 import 'features/auth/presentation/providers/auth_provider.dart';
 import 'features/quiz/presentation/providers/quiz_provider.dart';
 import 'features/pdf_analyzer/presentation/providers/pdf_analyzer_provider.dart';
+import 'features/classroom/presentation/classroom_provider.dart';
+import 'features/timetable/presentation/timetable_provider.dart';
+import 'features/video_conference/presentation/video_conference_provider.dart';
 import 'auth_screen.dart';
 
 void main() async {
@@ -23,6 +26,9 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => AuthProvider()),
         ChangeNotifierProvider(create: (_) => QuizProvider()),
         ChangeNotifierProvider(create: (_) => PdfAnalyzerProvider()),
+        ChangeNotifierProvider(create: (_) => ClassroomProvider()),
+        ChangeNotifierProvider(create: (_) => TimetableProvider()),
+        ChangeNotifierProvider(create: (_) => VideoConferenceProvider()),
       ],
       child: MaterialApp(
         title: 'LMS App',

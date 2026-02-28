@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../providers/quiz_provider.dart';
@@ -40,6 +41,24 @@ class _MyQuizzesScreenState extends State<MyQuizzesScreen> {
         builder: (context, provider, child) {
           if (provider.isLoading) {
             return const Center(child: CircularProgressIndicator());
+          }
+
+          if (provider.errorMessage != null) {
+            return Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                   const Icon(Icons.error_outline, color: Colors.red, size: 48),
+                   const SizedBox(height: 16),
+                   Text(provider.errorMessage!, style: const TextStyle(color: Colors.red)),
+                   const SizedBox(height: 16),
+                   ElevatedButton(
+                     onPressed: () => provider.loadMyQuizzes(),
+                     child: const Text('Try Again'),
+                   )
+                ],
+              ),
+            );
           }
 
           if (provider.myQuizzes.isEmpty) {
@@ -363,14 +382,16 @@ class _MyQuizzesScreenState extends State<MyQuizzesScreen> {
     }
   }
 
-  void _copyQuizCode(String quizCode) {
-    // TODO: Implement clipboard copy
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('Quiz code $quizCode copied to clipboard'),
-        backgroundColor: Colors.green,
-      ),
-    );
+  Future<void> _copyQuizCode(String quizCode) async {
+    await Clipboard.setData(ClipboardData(text: quizCode));
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Quiz code $quizCode copied to clipboard'),
+          backgroundColor: Colors.green,
+        ),
+      );
+    }
   }
 
   void _shareQuiz(Quiz quiz) {

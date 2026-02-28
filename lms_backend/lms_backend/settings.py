@@ -30,6 +30,9 @@ INSTALLED_APPS = [
     'apps.pdf_converter',
     'apps.quiz_system',
     'apps.pdf_analyzer',
+    'apps.classroom',
+    'apps.timetable',
+    'apps.video_conference',
 ]
 
 MIDDLEWARE = [

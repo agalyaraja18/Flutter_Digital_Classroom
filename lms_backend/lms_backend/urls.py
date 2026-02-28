@@ -71,6 +71,9 @@ urlpatterns = [
     path('api/pdf/', include('apps.pdf_converter.urls')),
     path('api/quiz/', include('apps.quiz_system.urls')),
     path('api/pdf-analysis/', include('apps.pdf_analyzer.analysis_urls')),
+    path('api/classroom/', include('apps.classroom.urls')),
+    path('api/timetable/', include('apps.timetable.urls')),
+    path('api/video-conference/', include('apps.video_conference.urls')),
 ]
 
 if settings.DEBUG:

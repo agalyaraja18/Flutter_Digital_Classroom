@@ -6,6 +6,9 @@ import '../../../auth/presentation/screens/login_screen.dart';
 import '../../../pdf_converter/presentation/screens/pdf_converter_screen.dart';
 import '../../../quiz/presentation/screens/quiz_screen.dart';
 import '../../../pdf_analyzer/presentation/screens/pdf_analyzer_screen.dart';
+import '../../../../features/classroom/presentation/classroom_list_screen.dart';
+import '../../../../features/timetable/presentation/timetable_screen.dart';
+import '../../../../features/video_conference/presentation/video_conference_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -159,12 +162,39 @@ class DashboardHome extends StatelessWidget {
                   children: [
                     _buildQuickActionCard(
                       context,
+                      'Classroom',
+                      'Join or create subjects',
+                      Icons.class_,
+                      Colors.blue,
+                      () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => const ClassroomListScreen(),
+                          ),
+                        );
+                      },
+                    ),
+                    _buildQuickActionCard(
+                      context,
+                      'Timetable',
+                      'Manage your schedule',
+                      Icons.calendar_today,
+                      Colors.orange,
+                      () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => const TimetableScreen(),
+                          ),
+                        );
+                      },
+                    ),
+                    _buildQuickActionCard(
+                      context,
                       'PDF to Audio',
                       'Convert PDFs to audio files',
                       Icons.picture_as_pdf,
                       Colors.red,
                       () {
-                        // Navigate to PDF converter
                         Navigator.of(context).push(
                           MaterialPageRoute(
                             builder: (_) => const PdfConverterScreen(),
@@ -179,7 +209,6 @@ class DashboardHome extends StatelessWidget {
                       Icons.quiz,
                       Colors.green,
                       () {
-                        // Navigate to quiz
                         Navigator.of(context).push(
                           MaterialPageRoute(
                             builder: (_) => const QuizScreen(),
@@ -194,10 +223,23 @@ class DashboardHome extends StatelessWidget {
                       Icons.auto_awesome,
                       Colors.purple,
                       () {
-                        // Navigate to PDF analyzer
                         Navigator.of(context).push(
                           MaterialPageRoute(
                             builder: (_) => const PdfAnalyzerScreen(),
+                          ),
+                        );
+                      },
+                    ),
+                    _buildQuickActionCard(
+                      context,
+                      'Live Classes',
+                      'Join video conferences',
+                      Icons.video_call,
+                      Colors.indigo,
+                      () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => const VideoConferenceScreen(),
                           ),
                         );
                       },

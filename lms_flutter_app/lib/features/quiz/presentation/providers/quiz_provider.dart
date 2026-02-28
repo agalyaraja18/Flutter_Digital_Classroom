@@ -93,6 +93,7 @@ class QuizProvider extends ChangeNotifier {
         }
 
         _state = QuizState.loaded;
+        notifyListeners();
       } else {
         _setError('Failed to load quizzes');
       }
@@ -179,6 +180,7 @@ class QuizProvider extends ChangeNotifier {
         }
 
         _state = QuizState.loaded;
+        notifyListeners();
       } else {
         _setError('Failed to load quiz history');
       }
